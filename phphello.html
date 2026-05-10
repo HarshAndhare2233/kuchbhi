@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | PHP Date & Time</title>
+    <style>
+        /* Modern CSS Variables */
+        :root {
+            --bg-color: #e0eaf5;
+            --card-bg: #ffffff;
+            --text-primary: #2c3e50;
+            --text-secondary: #7f8c8d;
+            --accent: #3498db;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .welcome-card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            border-top: 5px solid var(--accent);
+        }
+
+        h1 {
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+
+        .welcome-message {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .time-container {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+
+        .date-display {
+            font-size: 1.4rem;
+            color: var(--accent);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .time-display {
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            font-family: monospace;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-card">
+        <h1>Welcome, User!</h1>
+        <p class="welcome-message">
+            Thank you for visiting our portal. Below is the current system date and time fetched directly from the server.
+        </p>
+
+        <div class="time-container">
+            <?php
+                // 1. Set the correct timezone (Crucial for accurate local time)
+                date_default_timezone_set('Asia/Kolkata');
+
+                // 2. Fetch current date and time using PHP date() function
+                // 'F' = Full month name, 'j' = Day of month, 'Y' = 4 digit year
+                $currentDate = date("F j, Y"); 
+                
+                // 'h' = 12-hour format, 'i' = minutes, 's' = seconds, 'A' = AM/PM
+                $currentTime = date("h:i:s A"); 
+            ?>
+
+            <!-- 3. Display the fetched PHP variables inside HTML -->
+            <span class="date-display"><?php echo $currentDate; ?></span>
+            <span class="time-display"><?php echo $currentTime; ?></span>
+        </div>
+    </div>
+
+</body>
+</html>

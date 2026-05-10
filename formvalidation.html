@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation | JavaScript</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none; /* Hidden by default */
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .success-message {
+            color: #27ae60;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2 style="text-align: center; margin-top: 0;">Register</h2>
+        
+        <!-- Form Tag: Notice we added an id to target it in JS -->
+        <form id="registrationForm">
+            
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter your name">
+                <div class="error-message" id="nameError">Name cannot be empty.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="text" id="email" placeholder="Enter your email">
+                <div class="error-message" id="emailError">Please enter a valid email address.</div>
+            </div>
+
+            <button type="submit">Submit</button>
+            <div class="success-message" id="successMsg">Form submitted successfully!</div>
+        </form>
+    </div>
+
+    <!-- JAVASCRIPT SECTION -->
+    <script>
+        // 1. Get DOM Elements
+        const form = document.getElementById('registrationForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const successMsg = document.getElementById('successMsg');
+
+        // 2. Add Event Listener for form submission
+        form.addEventListener('submit', function(event) {
+            
+            // PREVENT DEFAULT: Stops the page from refreshing immediately
+            event.preventDefault(); 
+            
+            // Reset success message and errors on every new submission attempt
+            successMsg.style.display = 'none';
+            let isValid = true;
+
+            // 3. Validate Empty Name Field
+            // .trim() removes extra spaces from start and end
+            if (nameInput.value.trim() === '') {
+                nameError.style.display = 'block';
+                isValid = false;
+            } else {
+                nameError.style.display = 'none';
+            }
+
+            // 4. Validate Email Format using Regular Expression (Regex)
+            const emailValue = emailInput.value.trim();
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Standard Email Regex
+
+            if (emailValue === '') {
+                emailError.innerText = "Email cannot be empty.";
+                emailError.style.display = 'block';
+                isValid = false;
+            } else if (!emailPattern.test(emailValue)) {
+                emailError.innerText = "Please enter a valid email format (e.g., user@domain.com).";
+                emailError.style.display = 'block';
+                isValid = false;
+            } else {
+                emailError.style.display = 'none';
+            }
+
+            // 5. Final check before submission
+            if (isValid) {
+                // If everything is correct, show success message
+                // In a real project, you would send data to the server here using fetch() or AJAX
+                successMsg.style.display = 'block';
+                
+                // Optional: Clear the form fields after successful submission
+                form.reset();
+            }
+        });
+    </script>
+
+</body>
+</html>

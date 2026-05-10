@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic DOM Manipulation | Colorful Board</title>
+    <style>
+        /* CSS Variables for a Colorful UI */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --text-dark: #2d3436;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            margin: 0;
+            padding: 30px;
+            color: var(--text-dark);
+        }
+
+        /* Main Container with Glassmorphism effect */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0;
+            color: #6c5ce7;
+        }
+
+        /* Input Controls Area */
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"] {
+            flex: 2;
+            padding: 12px;
+            border: 2px solid #dfe6e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #6c5ce7;
+        }
+
+        select {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #dfe6e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        button.add-btn {
+            padding: 12px 25px;
+            background-color: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        button.add-btn:hover {
+            background-color: #5b4bc4;
+            transform: translateY(-2px);
+        }
+
+        /* Dynamic Board (Grid Layout) */
+        .board {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* Dynamically Generated Card Styling */
+        .card {
+            padding: 20px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 120px;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            word-wrap: break-word;
+        }
+
+        /* Card Color Classes (Assigned via JS) */
+        .color-blue { background: linear-gradient(135deg, #74b9ff, #0984e3); }
+        .color-green { background: linear-gradient(135deg, #55efc4, #00b894); }
+        .color-red { background: linear-gradient(135deg, #ff7675, #d63031); }
+        .color-orange { background: linear-gradient(135deg, #ffeaa7, #fdcb6e); color: #2d3436; }
+
+        /* Delete Button inside Card */
+        .delete-btn {
+            align-self: flex-end;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            color: inherit;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Animation for new cards */
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Dynamic Idea Board</h1>
+        
+        <div class="controls">
+            <input type="text" id="itemInput" placeholder="Type your idea here...">
+            
+            <select id="colorSelect">
+                <option value="color-blue">Ocean Blue</option>
+                <option value="color-green">Mint Green</option>
+                <option value="color-red">Sunset Red</option>
+                <option value="color-orange">Sunny Orange</option>
+            </select>
+            
+            <button class="add-btn" id="addBtn">Add to Board</button>
+        </div>
+
+        <!-- This is where JS will inject the dynamic HTML -->
+        <div class="board" id="board"></div>
+    </div>
+
+    <!-- JAVASCRIPT SECTION -->
+    <script>
+        // 1. Target the DOM elements
+        const itemInput = document.getElementById('itemInput');
+        const colorSelect = document.getElementById('colorSelect');
+        const addBtn = document.getElementById('addBtn');
+        const board = document.getElementById('board');
+
+        // 2. Add Event Listener to the Button
+        addBtn.addEventListener('click', function() {
+            const textValue = itemInput.value.trim();
+            const selectedColor = colorSelect.value;
+
+            // Prevent adding empty cards
+            if (textValue === "") {
+                alert("Please enter some text before adding!");
+                return;
+            }
+
+            // --- DOM MANIPULATION: CREATING ELEMENTS ---
+            
+            // 3. Create the main card container (<div>)
+            const newCard = document.createElement('div');
+            // Add the base class and the dynamically selected color class
+            newCard.classList.add('card', selectedColor);
+
+            // 4. Create the text paragraph (<p>)
+            const cardText = document.createElement('p');
+            cardText.textContent = textValue;
+            cardText.style.margin = "0";
+
+            // 5. Create the delete button (<button>)
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = "Delete";
+            deleteBtn.classList.add('delete-btn');
+
+            // Add Event Listener to remove the card when deleted
+            deleteBtn.addEventListener('click', function() {
+                // DOM MANIPULATION: REMOVING ELEMENTS
+                board.removeChild(newCard);
+            });
+
+            // 6. Assemble the card (Append text and button inside the card)
+            newCard.appendChild(cardText);
+            newCard.appendChild(deleteBtn);
+
+            // 7. Inject the finished card into the webpage (Append card to board)
+            board.appendChild(newCard);
+
+            // 8. Clear the input field for the next idea
+            itemInput.value = "";
+        });
+
+        // Bonus: Allow pressing "Enter" key to trigger the add button
+        itemInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                addBtn.click();
+            }
+        });
+    </script>
+
+</body>
+</html>

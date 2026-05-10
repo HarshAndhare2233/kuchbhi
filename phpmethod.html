@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>POST Method Example</title>
+</head>
+<body>
+
+<h2>Enter Your Details</h2>
+
+<form method="post" action="">
+    Name: <input type="text" name="name"><br><br>
+    Email: <input type="email" name="email"><br><br>
+    <input type="submit" value="Submit">
+</form>
+
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Collect values
+    $name = $_POST['name'];
+    $email = $_POST['email'];
+
+    // Display values
+    echo "<h3>Submitted Information:</h3>";
+    echo "Name: " . $name . "<br>";
+    echo "Email: " . $email . "<br>";
+}
+?>
+
+</body>
+</html>

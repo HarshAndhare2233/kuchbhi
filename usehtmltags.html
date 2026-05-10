@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Details |</title>
+    <style>
+        /* CSS Variables for a clean, consistent color palette */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+        }
+
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        /* Centered Card Design */
+        .profile-container {
+            max-width: 750px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid var(--accent-color);
+        }
+
+        /* Header Styling */
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #eee;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Section Styling */
+        .section {
+            margin-bottom: 1.5rem;
+        }
+
+        .section p {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Customizing specific formatting tags for better design */
+        mark {
+            background-color: #ffeaa7;
+            padding: 0 4px;
+            border-radius: 3px;
+        }
+
+        del {
+            color: #e74c3c;
+        }
+
+        ins {
+            color: #27ae60;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Footer / Small text styling */
+        .footer-note {
+            margin-top: 2rem;
+            text-align: center;
+            color: #7f8c8d;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-container">
+        <header>
+            <!-- Tag 1: <strong> -->
+            <h1><strong>your name</strong></h1>
+            <!-- Tag 2: <sup> -->
+            <p>2<sup>nd</sup> Year B.Tech Computer Engineering Student</p>
+        </header>
+
+        <div class="section">
+            <!-- Tag 3: <b> -->
+            <p><b>Location:</b> <!-- Tag 4: <u> --><u>Pimpri Chinchwad, Pune</u></p>
+            
+            <!-- Tag 5: <em> -->
+            <p><b>Core Focus:</b> <em>Low-level systems engineering</em>, JVM internals, and silicon-level hardware logic.</p>
+        </div>
+
+        <div class="section">
+            <!-- Tag 6: <i> -->
+            <p><i>"Understanding the exact process at the silicon level is the ultimate goal."</i></p>
+            
+            <p><b>Daily Routine:</b> Managing studies with a strict fitness routine, 10k steps, heavy lifting, and staying hydrated with plenty of <!-- Tag 7: <sub> -->H<sub>2</sub>O.</p>
+        </div>
+
+        <div class="section">
+            <!-- Tag 8: <mark> -->
+            <p><b>Current Projects:</b> Actively developing <mark>SmartTRAX</mark> and researching ecological control systems.</p>
+            
+            <!-- Tag 9 & 10: <del> and <ins> -->
+            <p><b>Academic Status:</b> <del>Just passing exams</del> <ins>Preparing for GATE CSE & Mastering Systems</ins>.</p>
+        </div>
+
+        <div class="footer-note">
+            <!-- Tag 11: <small> -->
+            <p><small>Designed for University Practical Submission &copy; 2026</small></p>
+        </div>
+    </div>
+
+</body>
+</html>

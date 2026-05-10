@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Types Demonstration</title>
+
+    <!-- 1. EXTERNAL CSS -->
+    <!-- This links to the style.css file created below -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- 2. INTERNAL CSS -->
+    <!-- Placed inside the <style> tags within the <head> section -->
+    <style>
+        .internal-heading {
+            color: #2c3e50;
+            text-decoration: underline;
+            font-style: italic;
+        }
+
+        .internal-para {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-left: 4px solid #e74c3c;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- EXTERNAL CSS STYLED ELEMENTS -->
+        <h1 class="external-heading">Computer Systems Architecture</h1>
+        <p class="external-para">
+            This paragraph and the main heading above are styled using an <b>External Stylesheet</b>. 
+            External CSS is the industry standard because it allows you to maintain a consistent design across hundreds of web pages from a single file.
+        </p>
+
+        <!-- INTERNAL CSS STYLED ELEMENTS -->
+        <h2 class="internal-heading">Memory Hierarchy</h2>
+        <p class="internal-para">
+            This section uses <b>Internal CSS</b>. It is useful when a single, specific HTML document requires a unique style that won't be shared with any other pages on the website.
+        </p>
+
+        <!-- 3. INLINE CSS -->
+        <!-- Applied directly using the 'style' attribute inside the tag -->
+        <p style="color: #ffffff; background-color: #27ae60; padding: 10px; border-radius: 5px;">
+            <strong>Note:</strong> This paragraph uses <b>Inline CSS</b>. It has the highest priority and will override both Internal and External styles. It should be used sparingly!
+        </p>
+
+        <!-- TABLE WITH MIXED STYLING -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Memory Type</th>
+                    <th>Speed</th>
+                    <th>Cost per Bit</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>CPU Registers</td>
+                    <td>Fastest</td>
+                    <!-- Inline CSS used on a specific table cell to highlight it -->
+                    <td style="color: #c0392b; font-weight: bold; background-color: #fadbd8;">Highest</td>
+                </tr>
+                <tr>
+                    <td>Cache (L1/L2)</td>
+                    <td>Very Fast</td>
+                    <td>High</td>
+                </tr>
+                <tr>
+                    <td>Main Memory (RAM)</td>
+                    <td>Moderate</td>
+                    <td>Moderate</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+</body>
+</html>
